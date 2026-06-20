@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 shadow-sm bg-white">
+    <h3>Performance Report: {{ student.name }}</h3>
+    <p class="text-muted">Roll Number: {{ student.roll_number }}</p>
+    <hr>
+    <h5>Grades Breakdown</h5>
+    <ul class="list-group mb-3">
+        {% for subject, score in student.grades.items() %}
+            <li class="list-group-item d-flex justify-content-between">
+                <span>{{ subject }}</span><strong>{{ score }} / 100</strong>
+            </li>
+        {% else %}
+            <li class="list-group-item text-muted">No grades added yet.</li>
+        {% endfor %}
+    </ul>
+    <div class="alert alert-success"><strong>Overall Class Average:</strong> {{ student.calculate_average() }}%</div>
+    <a href="{{ url_for('index') }}" class="btn btn-dark">Back to Dashboard</a>
+</div>
+{% endblock %}
